@@ -1,0 +1,41 @@
+# فایل‌های Git
+.git
+.gitignore
+.gitattributes
+
+# فایل‌های Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# فایل‌های مستندات
+README.md
+*.md
+
+# فایل‌های لاگ
+*.log
+logs/
+
+# فایل‌های موقت
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# فایل‌های محیطی
+.env
+.env.local
+.env.*.local
+
+# Node modules (اگر پروژه Node.js دارید)
+node_modules/
+npm-debug.log*
+
+# Python (اگر پروژه Python دارید)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/

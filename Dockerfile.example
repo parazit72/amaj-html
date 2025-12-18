@@ -1,0 +1,46 @@
+# مثال Dockerfile
+# این فایل یک نمونه Dockerfile است که می‌توانید برای پروژه خود استفاده کنید
+
+# استفاده از تصویر پایه
+FROM ubuntu:22.04
+
+# تنظیم متغیرهای محیطی
+ENV DEBIAN_FRONTEND=noninteractive
+ENV APP_DIR=/app
+
+# نصب پکیج‌های مورد نیاز
+RUN apt-get update && \
+    apt-get install -y \
+    nginx \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# ایجاد دایرکتوری کار
+WORKDIR ${APP_DIR}
+
+# کپی فایل‌های پروژه
+COPY . ${APP_DIR}/
+
+# باز کردن پورت
+EXPOSE 80
+
+# دستور راه‌اندازی
+CMD ["nginx", "-g", "daemon off;"]
+
+# مثال برای Node.js:
+# FROM node:18-alpine
+# WORKDIR /app
+# COPY package*.json ./
+# RUN npm install
+# COPY . .
+# EXPOSE 3000
+# CMD ["node", "index.js"]
+
+# مثال برای Python:
+# FROM python:3.11-slim
+# WORKDIR /app
+# COPY requirements.txt .
+# RUN pip install --no-cache-dir -r requirements.txt
+# COPY . .
+# EXPOSE 8000
+# CMD ["python", "app.py"]
